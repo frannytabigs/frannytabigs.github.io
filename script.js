@@ -262,29 +262,6 @@ function revealSections() {
   }
 }
 
-// Move the project carousel left (-1) or right (1)
-function slideCards(direction) {
-  let track = document.getElementById("carousel-track");
-  let card = track.querySelector(".project-card");
-  let step = card.offsetWidth + 20;
-
-  // Loop back to the start if already at the last card
-  if (
-    direction === 1 &&
-    track.scrollLeft + track.clientWidth >= track.scrollWidth - 5
-  ) {
-    track.scrollTo({ left: 0, behavior: "smooth" });
-  }
-  // Loop to the end if already at the first card
-  else if (direction === -1 && track.scrollLeft <= 5) {
-    track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
-  }
-  // Otherwise slide by one card width plus the 20px gap
-  else {
-    track.scrollBy({ left: step * direction, behavior: "smooth" });
-  }
-}
-
 // Run scroll functions whenever the user scrolls
 window.onscroll = function () {
   updateProgressBar();

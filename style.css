@@ -430,42 +430,6 @@ body {
   font-style: italic;
 }
 
-/* Projects carousel header and arrow buttons */
-.carousel-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.carousel-controls {
-  display: flex;
-  gap: 0.6rem;
-}
-
-.carousel-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-main);
-  font-family: inherit;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.2s ease;
-}
-
-.carousel-btn:hover {
-  background: var(--accent);
-  color: var(--surface);
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
 /* Horizontal snapping track with extra padding so card edges never clip */
 .carousel-track {
   display: flex;
