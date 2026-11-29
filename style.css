@@ -1,0 +1,634 @@
+/* Default theme colors: Cream */
+:root {
+  --bg: #faf7f2;
+  --surface: #fffdf9;
+  --surface-tint: #f3ece1;
+  --border: #e5daca;
+  --text-main: #2c2520;
+  --text-muted: #6c6055;
+  --accent: #855e3c;
+  --accent-dark: #634429;
+  --shadow: 0 8px 24px rgba(44, 37, 32, 0.06);
+  --shadow-hover: 0 14px 28px rgba(44, 37, 32, 0.14);
+}
+
+/* Theme 2: Sage */
+body.sage {
+  --bg: #f4f7f4;
+  --surface: #fbfdfb;
+  --surface-tint: #e4ede5;
+  --border: #cddccf;
+  --text-main: #1f2b22;
+  --text-muted: #55685a;
+  --accent: #3f6e52;
+  --accent-dark: #294d38;
+  --shadow: 0 8px 24px rgba(31, 43, 34, 0.06);
+  --shadow-hover: 0 14px 28px rgba(31, 43, 34, 0.14);
+}
+
+/* Theme 3: Slate Blue */
+body.slate {
+  --bg: #f3f6fa;
+  --surface: #fafcff;
+  --surface-tint: #e3ebf5;
+  --border: #cbd7e6;
+  --text-main: #1e293b;
+  --text-muted: #53647a;
+  --accent: #3b5f8a;
+  --accent-dark: #264263;
+  --shadow: 0 8px 24px rgba(30, 41, 59, 0.06);
+  --shadow-hover: 0 14px 28px rgba(30, 41, 59, 0.14);
+}
+
+/* Theme 4: Dusty Rose */
+body.rose {
+  --bg: #faf4f4;
+  --surface: #fffbfb;
+  --surface-tint: #f2e4e4;
+  --border: #e3cccc;
+  --text-main: #2e2022;
+  --text-muted: #70565a;
+  --accent: #994f5a;
+  --accent-dark: #733640;
+  --shadow: 0 8px 24px rgba(46, 32, 34, 0.06);
+  --shadow-hover: 0 14px 28px rgba(46, 32, 34, 0.14);
+}
+
+/* Theme 5: Espresso Dark */
+body.dark {
+  --bg: #181615;
+  --surface: #23201e;
+  --surface-tint: #302b28;
+  --border: #3f3833;
+  --text-main: #f3ede6;
+  --text-muted: #b3a699;
+  --accent: #d4a373;
+  --accent-dark: #e6be96;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 14px 28px rgba(0, 0, 0, 0.48);
+}
+
+/* Basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Top scroll progress bar */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 1000;
+}
+
+/* Hero header */
+.hero {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+#falling-name {
+  font-size: 3.1rem;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+  cursor: pointer;
+}
+
+/* Keeps words together on small screens while letters drop one by one */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-40px);
+  animation: dropLetter 0.6s ease-out forwards;
+}
+
+@keyframes dropLetter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-location {
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 1.4rem;
+}
+
+.contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  margin-bottom: 1.6rem;
+}
+
+.contact-bar a {
+  color: var(--text-main);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.contact-bar a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.dot {
+  color: var(--border);
+}
+
+/* 5-color theme switcher pill */
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+.theme-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.theme-btn:hover {
+  transform: scale(1.15);
+}
+
+.theme-btn.active {
+  transform: scale(1.18);
+  border-color: var(--text-main);
+}
+
+/* Color previews for each theme circle */
+.btn-cream {
+  background: #f3ece1;
+}
+.btn-sage {
+  background: #4f7d60;
+}
+.btn-slate {
+  background: #3b5f8a;
+}
+.btn-rose {
+  background: #994f5a;
+}
+.btn-dark {
+  background: #23201e;
+}
+
+/* Main content wrapper */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  margin-bottom: 1.8rem;
+}
+
+/* Short accent line below each section title */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 2px;
+  background: var(--accent);
+  margin-top: 0.5rem;
+}
+
+.lead-text {
+  font-size: 1.12rem;
+  max-width: 780px;
+}
+
+/* Scroll-reveal starting state and visible state */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Skills grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+.skill-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.4rem;
+  box-shadow: var(--shadow);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.skill-group h3 {
+  font-size: 1rem;
+  color: var(--accent-dark);
+  margin-bottom: 0.9rem;
+}
+
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  background: var(--border);
+}
+
+/* Experience timeline */
+.timeline {
+  border-left: 2px solid var(--border);
+  padding-left: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+/* Dot marker on the left timeline line */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2.05rem;
+  top: 0.45rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.item-header h3 {
+  font-size: 1.15rem;
+}
+
+.item-role {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.item-date {
+  font-size: 0.85rem;
+  color: var(--accent-dark);
+  background: var(--surface-tint);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.item-list {
+  padding-left: 1.2rem;
+  font-size: 0.96rem;
+}
+
+.item-list li {
+  margin-bottom: 0.45rem;
+}
+
+/* Education cards */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+.edu-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.edu-card h3 {
+  margin-top: 0.8rem;
+  font-size: 1.15rem;
+}
+
+.edu-degree {
+  color: var(--accent-dark);
+  margin: 0.3rem 0;
+  font-size: 0.96rem;
+}
+
+.edu-address {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+/* Projects carousel header and arrow buttons */
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.carousel-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.carousel-btn:hover {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Horizontal snapping track with extra padding so card edges never clip */
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 12px;
+  scroll-behavior: smooth;
+  margin: 0 -12px;
+  padding: 14px 12px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Clickable project card (3 cards visible on desktop, minus 2 gaps of 20px) */
+.project-card {
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.project-card:hover,
+.edu-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Fixed cover height so every card keeps a clean, even shape */
+.card-img-wrap {
+  width: 100%;
+  height: 175px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--surface-tint);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .card-img-wrap img {
+  transform: scale(1.05);
+}
+
+/* Styled title cover shown when a card has no valid image */
+.card-fallback-title {
+  padding: 1.25rem;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: normal;
+  line-height: 1.35;
+  color: var(--accent-dark);
+  transition: transform 0.3s ease;
+}
+
+.card-fallback-title::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--accent);
+  margin: 0.65rem auto 0;
+}
+
+.project-card:hover .card-fallback-title {
+  transform: scale(1.04);
+}
+
+.card-body {
+  padding: 1.25rem;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+}
+
+.card-body p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Footer */
+.footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Tablet layout: show 2 project cards at a time */
+@media (max-width: 860px) {
+  .project-card {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+}
+
+/* Mobile layout: stack columns and show 1 peeking project card */
+@media (max-width: 640px) {
+  .hero {
+    padding: 2rem 1rem 1.8rem;
+  }
+
+  #falling-name {
+    font-size: 2.1rem;
+  }
+
+  .dot {
+    display: none;
+  }
+
+  .contact-bar {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .skills-grid,
+  .edu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .item-header {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .timeline {
+    padding-left: 1.2rem;
+  }
+
+  .timeline-item::before {
+    left: -1.62rem;
+  }
+
+  .project-card {
+    flex: 0 0 85%;
+  }
+}
