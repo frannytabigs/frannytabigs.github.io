@@ -9,7 +9,7 @@ const experienceList = [
     bullets: [
       "Led a 5-member team in building a full-stack web-based management system using HTML, CSS, JavaScript, PHP, and MySQL to replace a scattered, spreadsheet-based workflow.",
       "Handled end-to-end development and documentation, coordinating and collaborating with the team via GitHub and Google Docs.",
-      "Validated the platform through unit, integration, and User Acceptance Testing (UAT), earning well-graded oral defense results and concluding the project by submitting the manuscript and source code to the partner office via letter.",
+      "Refined and validated the platform using feedback from partner office staff interviews and the academic defense panel, earning well-graded oral defense results and concluding the project by submitting the manuscript and source code to the partner office via letter.",
     ],
   },
   {
@@ -42,7 +42,7 @@ const educationList = [
     address: "Don Andres Soriano Ave., Centro, Mandaue City, Cebu",
   },
   {
-    date: "Graduated 2023",
+    date: "2021 - 2023",
     school: "Benedicto College",
     degree: "Senior High School — TVL-ICT (Computer Programming)",
     address: "A.S. Fortuna St., Bakilid, Mandaue City, Cebu",
