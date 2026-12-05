@@ -3,7 +3,8 @@
 // Relevant Experience list
 const experienceList = [
   {
-    title: "Memoria: Mandaue City Public Cemetery Management System",
+    title:
+      "Memoria: Mandaue City Public Cemetery Management System (BSIT Capstone Project)",
     role: "Project Manager & Full-Stack Developer — Mandaue City College",
     date: "2026",
     bullets: [
